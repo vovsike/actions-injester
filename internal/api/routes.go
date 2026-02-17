@@ -31,6 +31,7 @@ func NewRouter(s store.Store, authToken string) *chi.Mux {
 		// Public endpoints
 		r.Get("/dashboard", h.GetDashboard)
 		r.Get("/runs", h.GetRuns)
+		r.Get("/healthz", h.GetHealthz)
 	})
 
 	return r

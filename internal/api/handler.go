@@ -172,3 +172,8 @@ func (h *Handler) GetRuns(w http.ResponseWriter, r *http.Request) {
 
 	writeJSON(w, http.StatusOK, result)
 }
+
+func (h *Handler) GetHealthz(w http.ResponseWriter, r *http.Request) {
+
+	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
+}
