@@ -1,0 +1,34 @@
+name: Dummy Test
+on:
+  workflow_dispatch:
+    inputs:
+      should_fail:
+        description: "Set to true to simulate a failure"
+        type: boolean
+        default: false
+
+env:
+  DASHBOARD_API_URL: ${{ vars.DASHBOARD_API_URL }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run dummy test
+        run: |
+          echo "Running tests..."
+          sleep 2
+          if [[ "${{ inputs.should_fail }}" == "true" ]]; then
+            echo "Simulating failure!"
+            exit 1
+          fi
+          echo "All tests passed!"
+
+      - name: Report to dashboard
+        if: always()
+        uses: vovsike/actions-dashboard-populator@main
+        with:
+          api-url: ${{ env.DASHBOARD_API_URL }}
+          auth-token: ${{ secrets.DASHBOARD_AUTH_TOKEN }}
